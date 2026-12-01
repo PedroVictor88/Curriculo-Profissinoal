@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Currículo profissional">
+<meta name="color-scheme" content="light dark">
+<title>Currículo</title>
+<style>
+/* ===== Tokens de cor e tema ===== */
+:root{
+  --accent:#4f46e5;
+  --bg:#f6f7fb; --surface:#ffffff; --text:#1b1d29; --muted:#5d6275; --line:#e4e6ef;
+  --shadow:0 1px 2px rgba(20,22,40,.05),0 8px 24px rgba(20,22,40,.06);
+  --radius:16px; --maxw:880px;
+  --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1117; --surface:#171a23; --text:#e8eaf2; --muted:#9aa0b4; --line:#262a37;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    --accent-soft:color-mix(in srgb,var(--accent) 22%,transparent);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1117; --surface:#171a23; --text:#e8eaf2; --muted:#9aa0b4; --line:#262a37;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --accent-soft:color-mix(in srgb,var(--accent) 22%,transparent);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px 48px}
+
+/* ===== Barra de progresso de leitura ===== */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:var(--accent);
+  transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== Navegação ===== */
+nav{position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 80%,transparent);
+  backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .in{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;font-size:.9rem;color:var(--muted);padding:6px 12px;border-radius:999px;
+  white-space:nowrap;transition:color .2s,background .2s}
+.links a:hover{color:var(--text)}
+.links a.active{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.sw{display:flex;gap:6px}
+.sw button{width:20px;height:20px;border-radius:50%;border:2px solid var(--surface);
+  box-shadow:0 0 0 1px var(--line);padding:0;transition:transform .2s}
+.sw button:hover{transform:scale(1.15)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;font-size:1rem;transition:transform .3s}
+.ib:hover{transform:rotate(25deg)}
+
+/* ===== Cabeçalho ===== */
+.hero{display:flex;gap:28px;align-items:center;padding:56px 0 24px}
+.avatar{flex:none;width:112px;height:112px;border-radius:28px;display:grid;place-items:center;
+  font-size:2.4rem;font-weight:700;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#000));
+  box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 35%,transparent);
+  animation:float 6s ease-in-out infinite}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-6px)}}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.role{margin:0;font-weight:600;color:var(--accent);min-height:1.6em}
+.role .caret{display:inline-block;width:2px;height:1.1em;background:currentColor;vertical-align:-2px;
+  margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cargo-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.loc{margin:2px 0 0;color:var(--muted)}
+.quick{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.quick a{color:var(--muted);text-decoration:none;border-bottom:1px dashed transparent;transition:color .2s,border-color .2s;overflow-wrap:anywhere}
+.quick a:hover{color:var(--accent);border-bottom-color:currentColor}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;
+  font-size:.95rem;max-width:100%;overflow-wrap:anywhere;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ===== Seções ===== */
+section{padding-top:36px}
+h2{font-size:1.25rem;margin:0 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.sobre-card p{margin:0}
+
+/* Habilidades */
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;padding:7px 14px;border-radius:999px;font-size:.9rem;font-weight:500;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  transition:transform .2s,background .2s,color .2s}
+.tag:hover{transform:translateY(-2px);background:var(--accent);color:#fff}
+
+/* Linha do tempo */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--accent),var(--line))}
+.item{position:relative;margin-bottom:14px}
+.item::before{content:"";position:absolute;left:-26px;top:24px;width:14px;height:14px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--accent)}
+.item h3{margin:0;font-size:1.05rem}
+.item .m{font-size:.88rem;color:var(--muted);margin:2px 0 8px}
+.item p{margin:0}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
+
+/* Cursos */
+.sub{font-size:1rem;margin:22px 0 12px;color:var(--muted);font-weight:600}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cert{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.cert .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft)}
+.cert strong{display:block;font-size:.93rem;line-height:1.3}
+.cert small{color:var(--muted)}
+
+/* Contato */
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.copy{font-size:.85rem;padding:10px 14px}
+
+/* Rodapé e botão topo */
+footer{margin-top:48px;text-align:center;color:var(--muted);font-size:.88rem}
+.top{position:fixed;right:16px;bottom:16px;z-index:40;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--accent);color:#fff;font-size:1.2rem;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;
+  background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:.9rem;
+  pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Animação ao rolar ===== */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;
+  transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ===== Celular ===== */
+@media (max-width:640px){
+  .hero{flex-direction:column;align-items:flex-start;gap:18px;padding-top:32px}
+  .avatar{width:88px;height:88px;font-size:1.9rem;border-radius:22px}
+  .sw{display:none}
+}
+
+/* ===== Menos movimento ===== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ===== Impressão / PDF ===== */
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--text:#111;--muted:#555;--line:#ddd;--shadow:none}
+  @page{margin:14mm}
+  body{font-size:11pt;background:#fff}
+  nav,.progress,.top,.toast,.btns,.copy{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 10px}
+  .avatar{animation:none;box-shadow:none;width:80px;height:80px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding-top:14px;break-inside:avoid-page}
+  .card,.item,.cert{break-inside:avoid}
+  .js .reveal{opacity:1!important;transform:none!important}
+  .role .caret,#cargo{display:none}
+  .cargo-full{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .tag,.badge,h2::before,.item::before,.tl::before,.cert .ico{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .contact a[data-print]::after{content:" · " attr(data-print);font-weight:400;color:var(--muted)}
+  footer{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Seções do currículo"><div class="in">
+  <div class="links" id="links">
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="sw" id="sw" role="group" aria-label="Cor de destaque"></div>
+  <button class="ib" id="theme" type="button" aria-label="Alternar tema claro/escuro">🌓</button>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="avatar reveal" id="avatar" aria-hidden="true"></div>
+    <div class="reveal" style="--d:.1s">
+      <h1 id="nome"></h1>
+      <p class="role"><span id="cargo" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><span class="cargo-full" id="cargoFull"></span></p>
+      <p class="loc" id="local"></p>
+      <p class="quick" id="quick"></p>
+      <div class="btns">
+        <a class="btn p" href="#contato">✉️ Entrar em contato</a>
+        <button class="btn" type="button" id="pdf">⬇️ Baixar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <h2 class="reveal">Sobre mim</h2>
+    <div class="card sobre-card reveal"><p id="sobreTxt"></p></div>
+  </section>
+
+  <section id="habilidades">
+    <h2 class="reveal">Habilidades</h2>
+    <div class="card skills" id="skills"></div>
+  </section>
+
+  <section id="experiencia">
+    <h2 class="reveal">Experiência</h2>
+    <div class="tl" id="exp"></div>
+  </section>
+
+  <section id="formacao">
+    <h2 class="reveal">Formação e cursos</h2>
+    <div class="tl" id="edu"></div>
+    <h3 class="sub reveal">Cursos complementares</h3>
+    <div class="certs" id="certs"></div>
+  </section>
+
+  <section id="contato">
+    <h2 class="reveal">Contato</h2>
+    <div class="contact" id="contact"></div>
+  </section>
+
+  <footer class="reveal">Currículo atualizado em <span id="upd"></span></footer>
+</main>
+
+<button class="top" id="top" type="button" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add("js");
+
+// ✏️ EDITE AQUI: todos os seus dados ficam neste bloco
+const D = {
+  nome: "Pedro Victor Silva dos Santos",
+  cargo: "Graduando em Análise e Desenvolvimento de Sistemas",
+  local: "📍 Faculdade Laboro · 3º período",
+  foto: "", // opcional: caminho ou link da foto; vazio mostra as iniciais
+  sobre: "Busco uma oportunidade para aplicar meus conhecimentos em tecnologia da informação, com foco em desenvolvimento e crescimento profissional. Meu objetivo é contribuir para a inovação e a eficiência da empresa, ao mesmo tempo em que aprimoro minhas habilidades técnicas e analíticas em um ambiente dinâmico e desafiador.",
+  habilidades: [
+    "Administração de redes",
+    "Instalação e configuração de servidores",
+    "Monitoramento de redes locais",
+    "Lógica de programação e algoritmos",
+    "Python",
+    "HTML5 e CSS"
+  ],
+  experiencia: [
+    { titulo: "Projeto Integrador em Administração de Redes",
+      org: "SENAC (Serviço Nacional de Aprendizagem Comercial)",
+      periodo: "Projeto acadêmico",
+      texto: "Atividade prática e interdisciplinar em que os alunos aplicam conhecimentos teóricos (infraestrutura, segurança, protocolos e serviços como DNS/HTTP). Planejamento e execução da instalação, configuração e monitoramento de sistemas operacionais de redes locais (servidores)." }
+  ],
+  formacao: [
+    { titulo: "Análise e Desenvolvimento de Sistemas", org: "Faculdade Laboro", periodo: "3º período", atual: true, texto: "Graduação em andamento." },
+    { titulo: "Ensino Médio", org: "Centro de Ensino Maria José Aragão", periodo: "Concluído", texto: "Ensino Médio completo." }
+  ],
+  cursos: [
+    ["Administração de Redes", "SENAC"],
+    ["Informática Básica", "EAD"],
+    ["Algoritmos", "EAD"],
+    ["Introdução à Lógica de Programação", "EAD"],
+    ["Python básico", "EAD"],
+    ["HTML5 e CSS básico", "EAD"],
+    ["Imersão IA", "EAD"],
+    ["Imersão Dev", "EAD"]
+  ],
+  // [rótulo, link, texto que aparece no PDF]
+  contato: [
+    ["✉️ pedrovictorsilvadossantos3@gmail.com", "mailto:pedrovictorsilvadossantos3@gmail.com", ""],
+    ["📞 (98) 98 8104-2006", "tel:+55989881042006", ""],
+    ["💬 WhatsApp", "https://wa.me/55989881042006", "(98) 98 8104-2006"],
+    ["📷 Instagram", "https://www.instagram.com/pedrovictor._.silvadossantos", "@pedrovictor._.silvadossantos"]
+  ],
+  atualizado: "novembro de 2026",
+  cores: ["#4f46e5", "#0d9488", "#e11d48", "#d97706", "#2563eb"]
+};
+
+/* ---------- utilitários ---------- */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch {} }
+};
+const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- conteúdo ---------- */
+$("#nome").textContent = D.nome;
+$("#cargoFull").textContent = D.cargo;
+$("#local").textContent = D.local;
+$("#sobreTxt").textContent = D.sobre;
+$("#upd").textContent = D.atualizado;
+document.title = "Currículo · " + D.nome;
+
+if (D.foto) {
+  const img = el("img"); img.src = D.foto; img.alt = D.nome;
+  $("#avatar").appendChild(img);
+} else {
+  const p = D.nome.split(" ").filter(w => w.length > 2);
+  $("#avatar").textContent = (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+}
+
+D.habilidades.forEach((h, i) => {
+  const t = el("span", "tag reveal", h);
+  t.style.setProperty("--d", (i * 0.05) + "s");
+  $("#skills").appendChild(t);
+});
+
+function timeline(lista, alvo){
+  lista.forEach((a, i) => {
+    const it = el("div", "item card reveal");
+    it.style.setProperty("--d", (i * 0.08) + "s");
+    const h = el("h3", null, a.titulo);
+    if (a.atual) h.appendChild(el("span", "badge", "Cursando"));
+    it.append(h, el("div", "m", a.org + " · " + a.periodo), el("p", null, a.texto));
+    $(alvo).appendChild(it);
+  });
+}
+timeline(D.experiencia, "#exp");
+timeline(D.formacao, "#edu");
+
+D.cursos.forEach(([nome, onde], i) => {
+  const c = el("div", "card cert reveal");
+  c.style.setProperty("--d", (i % 4 * 0.06) + "s");
+  const txt = el("div");
+  txt.append(el("strong", null, nome), el("small", null, onde));
+  c.append(el("span", "ico", "🎓"), txt);
+  $("#certs").appendChild(c);
+});
+
+D.contato.forEach(([rotulo, link, imp], i) => {
+  const a = el("a", "btn reveal", rotulo);
+  a.href = link;
+  a.style.setProperty("--d", (i * 0.06) + "s");
+  if (imp) a.dataset.print = imp;
+  if (link.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  $("#contact").appendChild(a);
+});
+
+// e-mail e telefone também no cabeçalho, como links
+D.contato.filter(c => /^(mailto|tel):/.test(c[1])).forEach(([rotulo, link]) => {
+  const a = el("a", null, rotulo);
+  a.href = link;
+  $("#quick").appendChild(a);
+});
+
+const email = D.contato.find(c => c[1].startsWith("mailto:"));
+if (email && navigator.clipboard) {
+  const b = el("button", "btn copy reveal", "📋 Copiar e-mail");
+  b.type = "button";
+  b.onclick = () => navigator.clipboard.writeText(email[1].slice(7))
+    .then(() => toast("E-mail copiado!"))
+    .catch(() => toast("Não foi possível copiar"));
+  $("#contact").appendChild(b);
+}
+
+/* ---------- efeito de digitação no cargo ---------- */
+(function digitar(){
+  const alvo = $("#cargo"), txt = D.cargo;
+  if (reduzMovimento) { alvo.textContent = txt; return; }
+  let i = 0;
+  (function passo(){
+    alvo.textContent = txt.slice(0, ++i);
+    if (i < txt.length) setTimeout(passo, 35);
+  })();
+})();
+
+/* ---------- tema claro/escuro (salvo) ---------- */
+const raiz = document.documentElement;
+const temaSalvo = store.get("cv-tema");
+if (temaSalvo) raiz.dataset.theme = temaSalvo;
+function atualizaIconeTema(){
+  const escuro = raiz.dataset.theme
+    ? raiz.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  $("#theme").textContent = escuro ? "☀️" : "🌙";
+  return escuro;
+}
+atualizaIconeTema();
+$("#theme").onclick = () => {
+  raiz.dataset.theme = atualizaIconeTema() ? "light" : "dark";
+  store.set("cv-tema", raiz.dataset.theme);
+  atualizaIconeTema();
+};
+
+/* ---------- cor de destaque (salva) ---------- */
+function aplicaCor(c){
+  raiz.style.setProperty("--accent", c);
+  document.querySelectorAll("#sw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cor === c));
+}
+D.cores.forEach(c => {
+  const b = el("button");
+  b.type = "button"; b.dataset.cor = c; b.style.background = c;
+  b.setAttribute("aria-label", "Usar cor " + c);
+  b.onclick = () => { aplicaCor(c); store.set("cv-cor", c); };
+  $("#sw").appendChild(b);
+});
+aplicaCor(store.get("cv-cor") || D.cores[0]);
+
+/* ---------- animação ao rolar ---------- */
+const revelar = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduzMovimento) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revelar.forEach(r => io.observe(r));
+} else {
+  revelar.forEach(r => r.classList.add("in"));
+}
+
+/* ---------- seção ativa na navegação ---------- */
+const links = [...document.querySelectorAll("#links a")];
+const secoes = links.map(a => document.querySelector(a.getAttribute("href")));
+function marcaAtiva(){
+  const y = scrollY + innerHeight * 0.35;
+  let atual = secoes[0];
+  secoes.forEach(s => { if (s.offsetTop <= y) atual = s; });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) atual = secoes[secoes.length - 1];
+  links.forEach(a => {
+    const ativo = a.getAttribute("href") === "#" + atual.id;
+    a.classList.toggle("active", ativo);
+    if (ativo && !a.hasAttribute("aria-current")) {
+      a.setAttribute("aria-current", "true");
+      // no celular, rola o menu para mostrar a seção ativa
+      const box = $("#links");
+      box.scrollTo({ left: a.offsetLeft - box.offsetLeft - 16, behavior: reduzMovimento ? "auto" : "smooth" });
+    } else if (!ativo) a.removeAttribute("aria-current");
+  });
+}
+
+/* ---------- progresso, sombra da nav e botão topo ---------- */
+let pendente = false;
+function aoRolar(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  $("#nav").classList.toggle("scrolled", scrollY > 8);
+  $("#top").classList.toggle("show", scrollY > 500);
+  marcaAtiva();
+  pendente = false;
+}
+addEventListener("scroll", () => { if (!pendente) { pendente = true; requestAnimationFrame(aoRolar); } }, { passive: true });
+addEventListener("resize", aoRolar);
+aoRolar();
+$("#top").onclick = () => scrollTo({ top: 0 });
+
+/* ---------- PDF ---------- */
+$("#pdf").onclick = () => {
+  revelar.forEach(r => r.classList.add("in"));
+  print();
+};
+addEventListener("beforeprint", () => revelar.forEach(r => r.classList.add("in")));
+</script>
+</body>
+</html>
